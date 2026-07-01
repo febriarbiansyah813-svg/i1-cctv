@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QN Mobile</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1e1e24;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* STYLE PORTAL LOGIN */
+        .login-container {
+            width: 100%;
+            max-width: 412px;
+            background-color: #ffffff;
+            border-radius: 30px;
+            padding: 40px 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .login-logo {
+            width: 70px;
+            height: 70px;
+            background-color: #38399b;
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 18px;
+            margin: 0 auto 16px auto;
+            box-shadow: 0 8px 16px rgba(56, 57, 155, 0.2);
+        }
+
+        .login-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+
+        .login-subtitle {
+            font-size: 13px;
+            color: #8c8c8c;
+            margin-bottom: 32px;
+        }
+
+        .login-form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .login-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #e1e1e7;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .login-input:focus {
+            border-color: #38399b;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background-color: #38399b;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background-color: #2c2d76;
+        }
+
+        .login-footer-hint {
+            font-size: 11px;
+            color: #a0a0a0;
+            margin-top: 20px;
+        }
+
+        /* Mockup Kontainer Smartphone */
+        .phone-container {
+            display: none; /* Disembunyikan dulu sebelum login sukses */
+            width: 100%;
+            max-width: 412px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Header Biru */
+        .header-section {
+            background-color: #38399b;
+            color: #ffffff;
+            padding: 35px 24px 70px 24px;
+            border-bottom-left-radius: 35px;
+            border-bottom-right-radius: 35px;
+            position: relative;
+        }
+
+        /* Badge Penanda Role */
+        .role-badge {
+            position: absolute;
+            top: 35px;
+            right: 24px;
+            background-color: #ff6b35;
+            color: white;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title span { color: #ff6b35; }
+        .user-info { font-size: 13px; font-weight: 700; margin-bottom: 6px; letter-spacing: 0.5px; }
+        .greeting-text { font-size: 12px; color: #d1d2f9; line-height: 1.5; font-weight: 400; }
+
+        /* Konten Utama */
+        .main-content {
+            padding: 0 20px;
+            margin-top: -45px;
+            flex: 1;
+        }
+
+        /* Menu Card */
+        .menu-card {
+            background-color: #ffffff;
+            border-radius: 28px;
+            padding: 24px 16px;
+            box-shadow: 0 8px 24px rgba(56, 57, 155, 0.08);
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 20px;
+            padding-left: 4px;
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 20px 12px;
+            justify-content: flex-start;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            text-align: center;
+            width: calc((100% - (12px * 3)) / 4); 
+            min-width: 65px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .menu-item:active { transform: scale(0.9); }
+
+        /* Style Khusus Menu Admin agar mencolok */
+        .menu-item.admin-only .icon-wrapper {
+            background-color: #ffebee;
+            border: 1px dashed #c62828;
+        }
+        .menu-item.admin-only .icon-wrapper svg {
+            fill: #c62828;
+        }
+
+        .icon-wrapper {
+            width: 52px;
+            height: 52px;
+            background-color: #e8e9f7;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-shrink: 0;
+            transition: background-color 0.2s;
+        }
+
+        .menu-item:hover .icon-wrapper { background-color: #d5d7f2; }
+        .icon-wrapper svg { width: 24px; height: 24px; fill: #5a5ba6; }
+        .menu-label { font-size: 11px; font-weight: 600; color: #333333; line-height: 1.3; }
+
+        /* Detail Halaman Pop-up */
+        .page-detail {
+            display: none;
+            background-color: #f8f9fa;
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 2px solid #38399b;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-detail h4 { color: #38399b; margin-bottom: 12px; font-size: 16px; font-weight: 700; }
+
+        /* Desain Kontainer List & Card */
+        .wo-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 250px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding-right: 4px;
+        }
+
+        .wo-card {
+            background: #ffffff; border-left: 5px solid #ff6b35; padding: 12px; border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05); cursor: pointer;
+        }
+
+        .wo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .wo-id { font-size: 11px; font-weight: 700; color: #8c8c8c; }
+        .wo-status { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; text-transform: uppercase; }
+        .status-pending { background-color: #ffe0b2; color: #e65100; }
+        .status-progress { background-color: #b3e5fc; color: #01579b; }
+        .status-done { background-color: #c8e6c9; color: #2e7d32; }
+        .wo-title { font-size: 13px; font-weight: 700; color: #2c2d76; margin-bottom: 4px; }
+        .wo-desc { font-size: 11px; color: #555; line-height: 1.4; }
+        .wo-empty { text-align: center; padding: 30px 10px; color: #8c8c8c; font-size: 13px; font-style: italic; }
+
+        /* Desain List Item Riwayat Modul */
+        .history-item {
+            background: #fff; border-radius: 8px; padding: 10px; margin-bottom: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05); border-left: 4px solid #38399b;
+            font-size: 11px; line-height: 1.4; color: #333;
+        }
+        .history-tag { font-weight: bold; text-transform: uppercase; margin-bottom: 4px; display: inline-block; font-size: 9px; padding: 1px 6px; border-radius: 4px; color: #fff; }
+        .tag-absen { background: #2e7d32; }
+        .tag-wo { background: #01579b; }
+        .tag-izin { background: #d17433; }
+        .tag-admin { background: #c62828; }
+        .history-date { float: right; color: #8c8c8c; font-size: 10px; }
+
+        /* Gaya Konten Menu Profil & Foto */
+        .profile-header-box {
+            display: flex; flex-direction: column; align-items: center; margin-bottom: 15px; gap: 8px;
+        }
+        .profile-avatar-circle {
+            width: 75px; height: 75px; background-color: #38399b; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; border: 3px solid #ff6b35; overflow: hidden;
+        }
+        .profile-avatar-circle svg { width: 45px; height: 45px; fill: #ffffff; }
+
+        .profile-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+        .profile-table td { padding: 6px 4px; font-size: 11px; color: #333; border-bottom: 1px dashed #eee; }
+        .profile-table td.p-label { font-weight: bold; color: #666; width: 35%; }
+        
+        .rekap-absen-box { display: flex; gap: 10px; margin-top: 10px; background: #eee; padding: 10px; border-radius: 10px; }
+        .rekap-mini { flex: 1; text-align: center; background: white; padding: 8px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .rekap-num { font-size: 16px; font-weight: bold; margin-top: 2px; }
+
+        /* Komponen Statistik Ringkasan Admin Dashboard */
+        .admin-stat-card {
+            background: #fff; padding: 12px; border-radius: 10px; margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center;
+        }
+        .admin-stat-label { font-size: 12px; font-weight: bold; color: #444; }
+        .admin-stat-val { font-size: 16px; font-weight: bold; color: #38399b; }
+
+        /* Form Input */
+        .form-group { margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+        .form-label { font-size: 11px; font-weight: 700; color: #333; }
+        .form-input, .form-select, .form-textarea {
+            width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px;
+            font-size: 12px; color: #333; outline: none; background-color: #fff;
+        }
+        .form-textarea { resize: none; height: 55px; }
+
+        /* Kamera & Jam */
+        .live-clock { font-size: 12px; color: #666; margin-bottom: 8px; font-weight: 600; }
+        .camera-box {
+            width: 100%; background-color: #000; border-radius: 12px; overflow: hidden;
+            position: relative; margin-bottom: 8px; aspect-ratio: 4 / 3;
+            display: flex; justify-content: center; align-items: center;
+        }
+        #videoKamera, #videoKameraWO, #videoKameraIzin { width: 100%; height: 100%; object-fit: cover; }
+        #hasilFoto, #hasilFotoWO, #hasilFotoIzin { display: none; width: 100%; height: 100%; object-fit: cover; }
+
+        /* Tombol */
+        .absensi-btn-container { display: flex; gap: 8px; margin-bottom: 8px; }
+        .btn-absensi {
+            flex: 1; padding: 10px; border: none; border-radius: 10px;
+            color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; text-align: center;
+        }
+        .btn-in { background-color: #2e7d32; }
+        .btn-out { background-color: #c62828; }
+        .btn-reset { background-color: #757575; display: none; }
+        .btn-blue { background-color: #38399b; }
+        .btn-orange { background-color: #ff6b35; }
+
+        .close-detail-btn {
+            display: block; text-align: center; margin-top: 10px;
+            font-size: 12px; color: #666; cursor: pointer; font-weight: 600; text-decoration: underline;
+        }
+
+        /* Kehadiran Section */
+        .kehadiran-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .kehadiran-title { font-size: 16px; font-weight: 700; color: #000000; }
+        .kehadiran-grid { display: grid; grid-template-cols: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+        .kehadiran-box { border-radius: 16px; padding: 14px; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; height: 105px; }
+        .box-tepat-waktu { background-color: #9294d1; }
+        .box-terlambat { background-color: #e9b395; }
+        .box-top { display: flex; justify-content: space-between; align-items: center; }
+        .box-label { font-size: 12px; font-weight: 500; }
+        .clock-icon { width: 16px; height: 16px; fill: #ffffff; }
+        .box-bottom { border-top: 1px solid rgba(255, 255, 255, 0.3); padding-top: 8px; }
+        .total-label { font-size: 10px; margin-bottom: 6px; display: block; }
+        .badge-number { width: 22px; height: 22px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 11px; font-weight: 700; }
+        .box-tepat-waktu .badge-number { background-color: #2c2d76; }
+        .box-terlambat .badge-number { background-color: #d17433; }
+
+        /* Footer Perusahaan */
+        .footer-info { border-top: 1px solid #f0f0f5; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; background-color: #ffffff; }
+        .company-profile { display: flex; align-items: center; gap: 10px; }
+        .logo-box { width: 32px; height: 32px; background-color: #e61a22; color: #ffffff; font-weight: 900; font-size: 13px; display: flex; justify-content: center; align-items: center; border-radius: 4px; }
+        .company-name { font-size: 10px; font-weight: 800; color: #1a1a1a; line-height: 1.2; }
+        .app-sub { font-size: 9px; color: #8c8c8c; }
+        .latency-status { display: flex; align-items: center; gap: 4px; color: #f37023; font-size: 10px; font-weight: 700; }
+        .latency-icon { width: 12px; height: 12px; fill: #f37023; }
+
+        /* PANEL SIMULASI DASHBOARD ADMIN */
+        .admin-dashboard-simulation {
+            display: none;
+            width: 100%; max-width: 412px; background-color: #2c2d35; border-radius: 20px; padding: 15px; color: #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .admin-title { font-size: 14px; font-weight: 800; color: #ff6b35; margin-bottom: 10px; text-transform: uppercase; text-align: center; }
+        .admin-btn { width: 100%; background-color: #ff6b35; border: none; padding: 8px; border-radius: 8px; color: white; font-weight: 700; cursor: pointer; transition: 0.2s; margin-bottom: 8px; font-size: 12px; }
+        .admin-log { background: #1e1e24; border-radius: 6px; padding: 8px; font-size: 11px; max-height: 110px; overflow-y: auto; color: #00ff66; font-family: monospace; }
+        
+        .btn-logout {
+            background-color: transparent; border: 1px solid #ffffff; padding: 4px 10px; font-size: 10px; color: #ffffff; font-weight: bold; border-radius: 8px; cursor: pointer; float: right; margin-top: -4px;
+        }
+        .btn-logout:hover { background-color: rgba(255,255,255,0.2); }
+
+        /* PANEL KHUSUS EMKEDDED ADMIN SEARCH */
+        .admin-search-box {
+            background-color: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 12px; margin-top: 10px;
+        }
+        .search-results-area {
+            margin-top: 10px; max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+        }
+        .employee-row-card {
+            background: #f1f3f9; padding: 10px; border-radius: 8px; cursor: pointer; border-left: 4px solid #ccc; transition: 0.2s;
+        }
+        .employee-row-card:hover { background: #e2e6f0; }
+        .employee-detail-view {
+            background: #fff; border: 1px solid #ff6b35; padding: 12px; border-radius: 10px; margin-top: 10px; display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PORTAL LOGIN -->
+    <div id="portalLogin" class="login-container">
+        <div class="login-logo">QN</div>
+        <div class="login-title">Selamat Datang</div>
+        <div class="login-subtitle">Silakan masuk ke akun QN Mobile Anda</div>
+        <form id="formLoginUtama" onsubmit="handleProsesLogin(event)">
+            <div class="login-form-group">
+                <label class="login-label">User ID / Username</label>
+                <input type="text" id="loginUsername" class="login-input" placeholder="Masukkan User ID Anda" required>
+            </div>
+            <div class="login-form-group">
+                <label class="login-label">Kata Sandi (Password)</label>
+                <input type="password" id="loginPassword" class="login-input" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-login">Masuk Sistem</button>
+        </form>
+        <div class="login-footer-hint">Default Admin &rarr; ID: <b>admin</b> | Pass: <b>admin123</b></div>
+    </div>
+
+
+    <!-- SISI APLIKASI MOBILE -->
+    <div id="aplikasiKontainer" class="phone-container">
+        <div class="header-section">
+            <button class="btn-logout" onclick="handleProsesLogout()">Log Out</button>
+            <div id="displayRoleBadge" class="role-badge">Karyawan</div>
+            <div class="brand-title"><span>QN</span> Mobile</div>
+            <div id="displayNamaUser" class="user-info">MUHAMMAD RISKI – USER IT</div>
+            <div id="displayGreeting" class="greeting-text">Hai, apakah anda sudah selesai bekerja. jangan sampai ada yang ketinggalan ya.</div>
+        </div>
+
+        <div class="main-content">
+            <!-- Card Pilihan Menu -->
+            <div class="menu-card">
+                <div class="section-title">Pilih Menu</div>
+                <div class="menu-grid" id="mainMenuGrid">
+                    <!-- Dinamis render via JS -->
+                </div>
+            </div>
+
+            <!-- MODUL 1: ABSENSI KAMERA -->
+            <div id="areaAbsensi" class="page-detail">
+                <h4>Menu Absensi Realtime</h4>
+                <div id="liveClock" class="live-clock">Waktu: --:--:--</div>
+                <div class="camera-box">
+                    <video id="videoKamera" autoplay playsinline></video>
+                    <img id="hasilFoto" alt="Hasil Foto">
+                </div>
+                <canvas id="canvasKamera" style="display:none;"></canvas>
+                <div class="absensi-btn-container">
+                    <button id="btnAbsenIn" class="btn-absensi btn-in" onclick="ambilFoto('IN')">Absen IN</button>
+                    <button id="btnAbsenOut" class="btn-absensi btn-out" onclick="ambilFoto('OUT')">Absen OUT</button>
+                    <button id="btnResetFoto" class="btn-absensi btn-reset" onclick="resetKamera()">Foto Ulang</button>
+                </div>
+                <span class="close-detail-btn" onclick="tutupMenuTerbuka()">✕ Tutup</span>
+            </div>
+
+            <!-- MODUL 2: LIST WORK ORDER -->
+            <div id="areaWorkOrder" class="page-detail">
+                <h4>Daftar Tugas (Work Order)</h4>
+                <div id="woListContainer" class="wo-container"></div>
+                <div class="absensi-btn-container">
+                    <button class="btn-absensi btn-blue" onclick="sinkronisasiDataWO()">🔄 Refresh Tugas</button>
+                </div>
+                <span class="close-detail-btn" onclick="tutupMenuTerbuka()">✕ Tutup Menu</span>
+            </div>
+
+            <!-- DETAIL WORK ORDER (EKSEKUSI TUGAS) -->
+            <div id="areaDetailWO" class="page-detail" style="border-color: #ff6b35;">
+                <h4 style="color: #ff6b35;">Eksekusi Work Order</h4>
+                <div id="woInfoDetail" style="background:#fff; padding:10px; border-radius:8px; font-size:11px; margin-bottom:12px; border: 1px solid #ddd;"></div>
+                <form id="formEksekusiWO" onsubmit="submitHasilKerjaWO(event)">
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi Hasil Perbaikan / Tindakan</label>
+                        <textarea id="woTindakanTeknisi" class="form-textarea" placeholder="Tulis rincian perbaikan di lapangan..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ambil Foto Bukti Hasil Kerja</label>
+                        <div class="camera-box" style="aspect-ratio: 16/10;">
+                            <video id="videoKameraWO" autoplay playsinline></video>
+                            <img id="hasilFotoWO" alt="Bukti Lapangan">
+                        </div>
+                        <canvas id="canvasKameraWO" style="display:none;"></canvas>
+                        <button id="btnFotoWO" type="button" class="btn-absensi btn-blue" style="padding: 6px;" onclick="ambilFotoBuktiWO()">📸 Tangkap Foto</button>
+                        <button id="btnResetFotoWO" type="button" class="btn-absensi btn-reset" style="padding: 6px;" onclick="resetKameraWO()">Foto Ulang</button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ubah Status Pekerjaan</label>
+                        <select id="woStatusAkhir" class="form-select" required>
+                            <option value="progress">Masih Progress</option>
+                            <option value="done">Done (Selesai 100%)</option>
+                        </select>
+                    </div>
+                    <div class="absensi-btn-container" style="margin-top:14px;">
+                        <button type="submit" class="btn-absensi btn-orange">Kirim Hasil Ke Admin</button>
+                    </div>
+                </form>
+                <span class="close-detail-btn" onclick="kembaliKeListWO()">✕ Kembali ke Daftar WO</span>
+            </div>
+
+            <!-- MODUL 3: FORM PENGAJUAN IZIN / CUTI -->
+            <div id="areaFormIzin" class="page-detail">
+                <h4>Form Izin & Cuti Karyawan</h4>
+                <form id="formPengajuanIzinKaryawan" onsubmit="submitFormIzinCuti(event)">
+                    <div class="form-group">
+                        <label class="form-label">Jenis Pengajuan Berkas</label>
+                        <select id="izinJenis" class="form-select" required>
+                            <option value="Sakit">Sakit (Butuh Surat Dokter)</option>
+                            <option value="Cuti">Cuti Tahunan / Keperluan Khusus</option>
+                            <option value="Izin">Izin Mendesak Alasan Lain</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tanggal Mulai Berhalangan</label>
+                        <input type="date" id="izinTanggal" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Alasan / Keterangan Tambahan</label>
+                        <textarea id="izinKeterangan" class="form-textarea" placeholder="Tulis rincian alasan izin Anda secara jelas..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ambil Foto Surat Keterangan / Form</label>
+                        <div class="camera-box" style="aspect-ratio: 16/10;">
+                            <video id="videoKameraIzin" autoplay playsinline></video>
+                            <img id="hasilFotoIzin" alt="Foto Surat Dokumen">
+                        </div>
+                        <canvas id="canvasKameraIzin" style="display:none;"></canvas>
+                        <button id="btnFotoIzin" type="button" class="btn-absensi btn-blue" style="padding: 6px;" onclick="ambilFotoSuratIzin()">📸 Ambil Foto Surat</button>
+                        <button id="btnResetFotoIzin" type="button" class="btn-absensi btn-reset" style="padding: 6px;" onclick="resetKameraIzin()">Foto Ulang</button>
+                    </div>
+                    <div class="absensi-btn-container" style="margin-top: 14px;">
+                        <button type="submit" class="btn-absensi btn-orange">Kirim Form Pengajuan</button>
+                    </div>
+                </form>
+                <span class="close-detail-btn" onclick="tutupMenuTerbuka()">✕ Batalkan & Tutup</span>
+            </div>
+
+            <!-- MODUL 4: LOG RIWAYAT AKTIVITAS -->
+            <div id="areaRiwayat" class="page-detail" style="border-color: #2c2d76;">
+                <h4>Riwayat Aktivitas Bulan Ini</h4>
+                <div id="labelBulanAktif" style="font-size: 11px; font-weight: bold; color: #666; margin-bottom: 10px;">Bulan Log: --</div>
+                <div id="historyListContainer" style="max-height: 240px; overflow-y: auto; padding-right: 2px;"></div>
+                <span class="close-detail-btn" onclick="tutupMenuTerbuka()">✕ Tutup Riwayat</span>
+            </div>
+
+            <!-- MODUL 5: DETAIL PROFIL KARYAWAN -->
+            <div id="areaProfil" class="page-detail" style="border-color: #4a4b9c;">
+                <h4 style="color: #38399b; text-align: center; margin-bottom: 15px;">Profil Lengkap Karyawan</h4>
+                <div class="profile-header-box">
+                    <div class="profile-avatar-circle">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <div id="profileNamaLengkap" style="font-size: 13px; font-weight: 800; color: #2c2d76;">MUHAMMAD RISKI</div>
+                    <div id="profileNik" style="font-size: 10px; color: #ff6b35; font-weight: 700; margin-top: -4px;">NIK: QN-2026-0887</div>
+                </div>
+                <table class="profile-table">
+                    <tr><td class="p-label">Departemen</td><td id="profileDept">IT ONSITE SUPPORT</td></tr>
+                    <tr><td class="p-label">Lokasi Kerja</td><td>PT. Quantum Nusatama</td></tr>
+                    <tr><td class="p-label">Status Kontrak</td><td>Karyawan Tetap</td></tr>
+                </table>
+                <h5 style="font-size: 11px; color:#333; font-weight: bold; margin-top:5px;">Rangkuman Absensi (Reset Otomatis 30 Hari):</h5>
+                <div class="rekap-absen-box">
+                    <div class="rekap-mini" style="border-top: 4px solid #2e7d32;">
+                        <div style="font-size:9px; color:#666; font-weight:600;">Hadir Tepat Waktu</div>
+                        <div id="rekapHadirTepatWaktu" class="rekap-num" style="color: #2e7d32;">0</div>
+                    </div>
+                    <div class="rekap-mini" style="border-top: 4px solid #d17433;">
+                        <div style="font-size:9px; color:#666; font-weight:600;">Hadir Terlambat</div>
+                        <div id="rekapHadirTerlambat" class="rekap-num" style="color: #d17433;">0</div>
+                    </div>
+                </div>
+                <span class="close-detail-btn" onclick="tutupMenuTerbuka()">✕ Tutup Profil</span>
+            </div>
+
+            <!-- MODUL 6 (KHUSUS ADMIN): MONITORING DASHBOARD UTAMA ADMIN (DENGAN MULTI-SEARCH FUNGSIONAL) -->
+            <div id="areaAdminDashboard" class="page-detail" style="border-color: #c62828;">
+                <h4 style="color: #c62828;">📊 Dashboard Monitoring Admin</h4>
+                <p style="font-size: 11px; color:#666; margin-bottom: 12px;">Data akumulasi kehadiran realtime seluruh staf lapangan:</p>
+                
+                <div class="admin-stat-card">
+                    <span class="admin-stat-label">Total Karyawan Terdaftar</span>
+                    <span id="statTotalKaryawan" class="admin-stat-val">2 Orang</span>
+                </div>
+                <div class="admin-stat-card">
+                    <span class="admin-stat-label">Akumulasi Tepat Waktu (Semua Staf)</span>
+                    <span id="statTotalTepatWaktu" class="admin-stat-val" style="color:#2e7d32;">34</span>
+                </div>
+                <div class="admin-stat-card">
+                    <span class="admin-stat-label">Akumulasi Terlambat (Semua Staf)</span>
+                    <span id="statTotalTerlambat" class="admin-stat-val" style="color:#d17433;">5</span>
+                </div>
+
+                <!-- FITUR BARU: CARI DATA KARYAWAN LENGKAF -->
+                <div class="admin-search-box">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label class="form-label" style="color:#333;">🔍 Cari Informasi Detail Karyawan</label>
+                        <input type="text" id="inputCariAdmin" class="form-input" placeholder="Ketik Nama, User ID atau NIK..." oninput="jalankanPencarianKaryawan()">
+                    </div>
+                    
+                    <!-- Area Hasil List Hasil Pencarian -->
+                    <div id="areaListHasilCari" class="search-results-area"></div>
+
+                    <!-- Area Tampilan Detail Pengambilan Data -->
+                    <div id="areaDetailKaryawanTerpilih" class="employee-detail-view">
+                        <h5 id="viewDetNama" style="color:#c62828; font-size:13px; font-weight:bold; margin-bottom:6px;">Nama Karyawan</h5>
+                        <table class="profile-table" style="margin-bottom:8px;">
+                            <tr><td class="p-label">User ID Login</td><td id="viewDetId" style="font-weight:bold; color:#2e7d32;">-</td></tr>
+                            <tr><td class="p-label">Password</td><td id="viewDetPass">-</td></tr>
+                            <tr><td class="p-label">NIK Sg.</td><td id="viewDetNik">-</td></tr>
+                            <tr><td class="p-label">Departemen</td><td id="viewDetDept">-</td></tr>
+                            <tr><td class="p-label">Hadir Tepat</td><td id="viewDetTepat" style="color:#2e7d32; font-weight:bold;">0</td></tr>
+                            <tr><td class="p-label">Hadir Terlambat</td><td id="viewDetLambat" style="color:#d17433; font-weight:bold;">0</td></tr>
+                        </table>
+                        
+                        <div style="font-size:10px; font-weight:bold; color:#444; margin-bottom:4px;">Log Aktivitas Terakhir:</div>
+                        <div id="viewDetLogBox" style="max-height:80px; overflow-y:auto; font-size:9px; background:#f5f5f5; padding:6px; border-radius:6px; line-height:1.3;">
+                            Belum ada log aktivitas.
+                        </div>
+                    </div>
+                </div>
+
+                <span class="close-detail-btn" onclick="tutupMenuTerbuka()">✕ Tutup Dashboard</span>
+            </div>
+
+            <!-- MODUL 7 (KHUSUS ADMIN): FORM AKUN KARYAWAN BARU + USERID & PASS -->
+            <div id="areaAdminTambahKaryawan" class="page-detail" style="border-color: #c62828;">
+                <h4 style="color: #c62828;">👤 Register Akun & Akses Login Karyawan Baru</h4>
+                <form id="formTambahKaryawanBaru" onsubmit="submitKaryawanBaru(event)">
+                    <div class="form-group">
+                        <label class="form-label">Nama Lengkap Karyawan</label>
+                        <input type="text" id="newNama" class="form-input" placeholder="Contoh: Ahmad Fauzi" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nomor NIK Baru (ID Card)</label>
+                        <input type="text" id="newNik" class="form-input" placeholder="Contoh: QN-2026-0912" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Penempatan Departemen</label>
+                        <select id="newDept" class="form-select">
+                            <option value="IT ONSITE SUPPORT">IT ONSITE SUPPORT</option>
+                            <option value="NETWORK ENGINEER">NETWORK ENGINEER</option>
+                            <option value="ADMINISTRASI PUSAT">ADMINISTRASI PUSAT</option>
+                        </select>
+                    </div>
+                    <!-- FIELD KREDENSIAL LOGIN BARU -->
+                    <div style="background-color: #fce4ec; border: 1px solid #f8bbd0; border-radius: 10px; padding: 10px; margin-top: 10px; margin-bottom: 5px;">
+                        <div class="form-group">
+                            <label class="form-label" style="color:#c62828;">Buat User ID Login</label>
+                            <input type="text" id="newUserId" class="form-input" style="border-color:#e91e63;" placeholder="Contoh: fauzi2026" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" style="color:#c62828;">Buat Kata Sandi (Password)</label>
+                            <input type="password" id="newPassword" class="form-input" style="border-color:#e91e63;" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <div class="absensi-btn-container" style="margin-top: 14px;">
+                        <button type="submit" class="btn-absensi btn-blue" style="background-color:#c62828;">Simpan & Aktifkan Akun</button>
+                    </div>
+                </form>
+                <span class="close-detail-btn" onclick="tutupMenuTerbuka()">✕ Batalkan</span>
+            </div>
+
+            <!-- Bagian Info Kehadiran Utama Dashboard -->
+            <div>
+                <div class="kehadiran-header"><div class="kehadiran-title">Kehadiran</div></div>
+                <div class="kehadiran-grid">
+                    <div class="kehadiran-box box-tepat-waktu">
+                        <div class="box-top"><span class="box-label">Tepat waktu</span><svg class="clock-icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg></div>
+                        <div class="box-bottom"><span class="total-label">Total Kehadiran</span><div id="badgeTepatWaktu" class="badge-number">4</div></div>
+                    </div>
+                    <div class="kehadiran-box box-terlambat">
+                        <div class="box-top"><span class="box-label">Terlambat</span><svg class="clock-icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/></svg></div>
+                        <div class="box-bottom"><span class="total-label">Total Terlambat</span><div id="badgeTerlambat" class="badge-number">1</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-info">
+            <div class="company-profile"><div class="logo-box">QN</div><div><div class="company-name">PT. QUANTUM NUSATAMA</div><div class="app-sub">QN Mobile</div></div></div>
+            <div class="latency-status"><svg class="latency-icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9H1l4 4 4-4H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg><span>244 ms</span></div>
+        </div>
+    </div>
+
+    <!-- PANEL MONITORING UTILITY SERVER -->
+    <div id="panelSimulasiServer" class="admin-dashboard-simulation">
+        <div class="admin-title">💻 Dashboard Simulator Otentikasi Server</div>
+        
+        <div style="background:#1e1e24; padding:10px; border-radius:10px; margin-bottom:10px; border: 1px solid #ff6b35;">
+            <div style="font-size:11px; font-weight:bold; color:#fff; margin-bottom:6px; text-align:center;">SIMULASI AKUN MASUK (SWITCH ROLE):</div>
+            <div style="display:flex; gap:8px;">
+                <button class="admin-btn" style="margin:0; background-color:#38399b;" onclick="switchRolePengguna('karyawan')">👤 Masuk Karyawan</button>
+                <button class="admin-btn" style="margin:0; background-color:#c62828;" onclick="switchRolePengguna('admin')">🔑 Masuk Super Admin</button>
+            </div>
+        </div>
+
+        <button class="admin-btn" onclick="adminSimulasiTambahKehadiran(true)">➕ [Simulasi] Karyawan Melakukan Absen Tepat Waktu</button>
+        <button class="admin-btn" style="background-color: #d17433;" onclick="adminSimulasiTambahKehadiran(false)">➕ [Simulasi] Karyawan Melakukan Absen Terlambat</button>
+        <button class="admin-btn" style="background-color: #757575;" onclick="adminSimulasiGantiBulan()">📅 Paksa Ganti Bulan/30 Hari (Reset Otomatis)</button>
+        
+        <div style="font-size: 11px; margin: 4px 0; font-weight: bold; color: #ff6b35;">Log Monitoring Lapangan (Masuk dari HP):</div>
+        <div id="adminServerLog" class="admin-log">Menunggu aktivitas data dari HP karyawan...</div>
+    </div>
+
+    <!-- LOGIKA CORE JAVASCRIPT -->
+    <script>
+        let localStream = null;
+        let clockInterval = null;
+        let selectedWOId = null;
+        let loggedInUser = null; // Menyimpan objek user yang sedang login saat ini
+        
+        // Kamera Selectors
+        const video = document.getElementById('videoKamera');
+        const hasilFoto = document.getElementById('hasilFoto');
+        const canvas = document.getElementById('canvasKamera');
+        const videoWO = document.getElementById('videoKameraWO');
+        const hasilFotoWO = document.getElementById('hasilFotoWO');
+        const canvasWO = document.getElementById('canvasKameraWO');
+        const videoIzin = document.getElementById('videoKameraIzin');
+        const hasilFotoIzin = document.getElementById('hasilFotoIzin');
+        const canvasIzin = document.getElementById('canvasKameraIzin');
+
+        // Navigasi Box Selectors
+        const areaAbsensi = document.getElementById('areaAbsensi');
+        const areaWorkOrder = document.getElementById('areaWorkOrder');
+        const areaDetailWO = document.getElementById('areaDetailWO');
+        const areaFormIzin = document.getElementById('areaFormIzin');
+        const areaRiwayat = document.getElementById('areaRiwayat');
+        const areaProfil = document.getElementById('areaProfil');
+        const areaAdminDashboard = document.getElementById('areaAdminDashboard');
+        const areaAdminTambahKaryawan = document.getElementById('areaAdminTambahKaryawan');
+        
+        const woInfoDetail = document.getElementById('woInfoDetail');
+        const woListContainer = document.getElementById('woListContainer');
+        const historyListContainer = document.getElementById('historyListContainer');
+        const adminServerLog = document.getElementById('adminServerLog');
+
+        // STATE DATABASE LOCAL SIMULASI
+        let currentRole = "karyawan"; 
+        let currentAppMonth = new Date().getMonth(); 
+
+        // Data Akumulasi Global Perusahaan (Untuk Dashboard Admin)
+        let globalStatTepatWaktu = 34;
+        let globalStatTerlambat = 5;
+
+        // DATABASE SIMULASI AKUN USER TERINTEGRASI REKAP DATA & LOG
+        let databaseAkunKaryawan = [
+            { userId: "admin", pass: "admin123", role: "admin", nama: "ADMIN PUSAT", nik: "QN-ADMIN", dept: "ADMINISTRASI PUSAT", tepat: 0, lambat: 0, logs: [{waktu: "01/06/2026 08:00", aktivitas: "Sistem admin diaktifkan"}] },
+            { userId: "riski", pass: "12345", role: "karyawan", nama: "MUHAMMAD RISKI", nik: "QN-2026-0887", dept: "IT ONSITE SUPPORT", tepat: 4, lambat: 1, logs: [{waktu: "01/06/2026 08:12", aktivitas: "Melakukan absen masuk default portal mobile"}] }
+        ];
+
+        let totalKaryawanTerdaftar = databaseAkunKaryawan.filter(x => x.role === 'karyawan').length;
+
+        let databaseServerWO = [
+            { id: "WO-2026-001", judul: "Maintenance Router Gedung A", deskripsi: "Lakukan pengecekan kestabilan bandwith di lantai 2.", status: "progress" }
+        ];
+
+        const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+        // FUNGSI LOGIC INTERAKSI LOGIN PORTAL
+        function handleProsesLogin(e) {
+            e.preventDefault();
+            const userInp = document.getElementById('loginUsername').value.trim();
+            const passInp = document.getElementById('loginPassword').value;
+
+            const userDitemukan = databaseAkunKaryawan.find(x => x.userId.toLowerCase() === userInp.toLowerCase() && x.pass === passInp);
+
+            if (userDitemukan) {
+                loggedInUser = userDitemukan; // Ikat data user yang aktif saat ini
+                document.getElementById('portalLogin').style.display = 'none';
+                document.getElementById('aplikasiKontainer').style.display = 'flex';
+
+                document.getElementById('displayNamaUser').innerText = `${userDitemukan.nama} – ${userDitemukan.dept}`;
+                document.getElementById('profileNamaLengkap').innerText = userDitemukan.nama;
+                document.getElementById('profileNik').innerText = "NIK: " + userDitemukan.nik;
+                document.getElementById('profileDept').innerText = userDitemukan.dept;
+
+                if (userDitemukan.role === 'admin') {
+                    document.getElementById('panelSimulasiServer').style.display = 'block';
+                    switchRolePengguna('admin');
+                } else {
+                    document.getElementById('panelSimulasiServer').style.display = 'none';
+                    switchRolePengguna('karyawan');
+                }
+                
+                document.getElementById('formLoginUtama').reset();
+            } else {
+                alert('Otentikasi Gagal! User ID atau Password salah.');
+            }
+        }
+
+        function handleProsesLogout() {
+            tutupMenuTerbuka();
+            loggedInUser = null;
+            document.getElementById('aplikasiKontainer').style.display = 'none';
+            document.getElementById('panelSimulasiServer').style.display = 'none';
+            document.getElementById('portalLogin').style.display = 'block';
+        }
+
+        function renderMenuBerdasarkanRole() {
+            const grid = document.getElementById('mainMenuGrid');
+            
+            let menuTemplates = `
+                <div class="menu-item" onclick="bukaAbsensi()">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div>
+                    <div class="menu-label">Absensi</div>
+                </div>
+                <div class="menu-item" onclick="bukaWorkOrder()">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-8-2h4v2h-4V4zm8 15H4V8h16v11z"/></svg></div>
+                    <div class="menu-label">Work Order</div>
+                </div>
+                <div class="menu-item" onclick="bukaFormIzinCuti()">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+                    <div class="menu-label">Form</div>
+                </div>
+                <div class="menu-item" onclick="bukaRiwayatAktivitas()">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></div>
+                    <div class="menu-label">Riwayat</div>
+                </div>
+                <div class="menu-item" onclick="bukaProfilKaryawan()">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                    <div class="menu-label">Profil</div>
+                </div>
+            `;
+
+            if(currentRole === "admin") {
+                menuTemplates += `
+                    <div class="menu-item admin-only" onclick="bukaDashboardAdmin()">
+                        <div class="icon-wrapper"><svg viewBox="0 0 24 24"><path d="M5 19.23h14v2H5zM9 17.23h2V9H9zm4 0h2V5h-2zm-8 0h2v-4H5zm12 0h2v-6h-2z"/></svg></div>
+                        <div class="menu-label" style="color:#c62828; font-weight:700;">Dash Admin</div>
+                    </div>
+                    <div class="menu-item admin-only" onclick="bukaFormAkunBaruAdmin()">
+                        <div class="icon-wrapper"><svg viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                        <div class="menu-label" style="color:#c62828; font-weight:700;">Akun Baru</div>
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = menuTemplates;
+        }
+
+        function switchRolePengguna(role) {
+            tutupMenuTerbuka();
+            currentRole = role;
+            
+            const badge = document.getElementById('displayRoleBadge');
+
+            if(role === 'admin') {
+                badge.innerText = "Super Admin";
+                badge.style.backgroundColor = "#c62828";
+                adminServerLog.innerHTML = `[AUTH] Sesi beralih ke <b>SUPER ADMINISTRATOR</b>.`;
+            } else {
+                badge.innerText = "Karyawan";
+                badge.style.backgroundColor = "#ff6b35";
+                adminServerLog.innerHTML = `[AUTH] Sesi beralih ke Karyawan Lapangan.`;
+            }
+
+            renderMenuBerdasarkanRole();
+        }
+
+        function startClock() {
+            if(clockInterval) clearInterval(clockInterval);
+            clockInterval = setInterval(() => {
+                const sek = new Date();
+                document.getElementById('liveClock').innerText = `Waktu: ${String(sek.getHours()).padStart(2,'0')}:${String(sek.getMinutes()).padStart(2,'0')}:${String(sek.getSeconds()).padStart(2,'0')}`;
+            }, 1000);
+            updateTampilanBadgeLayar(); 
+        }
+
+        function updateTampilanBadgeLayar() {
+            if(loggedInUser) {
+                document.getElementById('badgeTepatWaktu').innerText = loggedInUser.tepat;
+                document.getElementById('badgeTerlambat').innerText = loggedInUser.lambat;
+                document.getElementById('rekapHadirTepatWaktu').innerText = loggedInUser.tepat;
+                document.getElementById('rekapHadirTerlambat').innerText = loggedInUser.lambat;
+            }
+
+            totalKaryawanTerdaftar = databaseAkunKaryawan.filter(x => x.role === 'karyawan').length;
+            document.getElementById('statTotalKaryawan').innerText = `${totalKaryawanTerdaftar} Orang`;
+            document.getElementById('statTotalTepatWaktu').innerText = globalStatTepatWaktu;
+            document.getElementById('statTotalTerlambat').innerText = globalStatTerlambat;
+        }
+
+        function catatAktivitasBaru(tipe, judul, detail) {
+            const sekarang = new Date();
+            const formatWaktu = `${String(sekarang.getDate()).padStart(2,'0')}/${String(sekarang.getMonth()+1).padStart(2,'0')} ${String(sekarang.getHours()).padStart(2,'0')}:${String(sekarang.getMinutes()).padStart(2,'0')}`;
+            
+            // Catat ke log internal user yang sedang aktif
+            if(loggedInUser) {
+                loggedInUser.logs.unshift({ waktu: formatWaktu, aktivitas: `[${tipe.toUpperCase()}] ${judul}: ${detail}` });
+            }
+        }
+
+        // TINDAKAN MENU UTAMA & KAMERA
+        function bukaAbsensi() {
+            tutupMenuTerbuka(); areaAbsensi.style.display = 'block'; resetKamera(); startClock();
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false })
+            .then(s => { localStream = s; video.srcObject = s; }).catch(e => alert("Akses kamera diblokir."));
+        }
+        function ambilFoto(t) {
+            canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            hasilFoto.src = canvas.toDataURL('image/png'); hasilFoto.style.display = 'block'; video.style.display = 'none';
+            document.getElementById('btnAbsenIn').style.display = 'none'; document.getElementById('btnAbsenOut').style.display = 'none'; document.getElementById('btnResetFoto').style.display = 'block';
+            
+            if(t === 'IN') {
+                if(loggedInUser) loggedInUser.tepat++;
+                globalStatTepatWaktu++;
+            } else {
+                if(loggedInUser) loggedInUser.lambat++;
+                globalStatTerlambat++;
+            }
+            updateTampilanBadgeLayar();
+            catatAktivitasBaru("absen", `Absensi Karyawan (${t})`, `Berhasil melakukan rekam kehadiran ${t} via QN Mobile.`);
+            setTimeout(() => { alert(`Absen ${t} terkirim.`); tutupMenuTerbuka(); }, 500);
+        }
+        function resetKamera() { hasilFoto.style.display = 'none'; video.style.display = 'block'; document.getElementById('btnAbsenIn').style.display = 'block'; document.getElementById('btnAbsenOut').style.display = 'block'; document.getElementById('btnResetFoto').style.none; }
+
+        function bukaWorkOrder() { tutupMenuTerbuka(); areaWorkOrder.style.display = 'block'; renderWorkOrderKeLayar(); }
+        function renderWorkOrderKeLayar() {
+            woListContainer.innerHTML = "";
+            if (databaseServerWO.length === 0) { woListContainer.innerHTML = `<div class="wo-empty">Belum ada tugas.</div>`; return; }
+            databaseServerWO.forEach(tugas => {
+                const card = document.createElement('div'); card.className = "wo-card";
+                if(tugas.status === 'done') card.style.borderLeft = "5px solid #2e7d32";
+                if(tugas.status === 'progress') card.style.borderLeft = "5px solid #01579b";
+                card.innerHTML = `<div class="wo-header"><span class="wo-id">${tugas.id}</span><span class="wo-status status-${tugas.status}">${tugas.status}</span></div><div class="wo-title">${tugas.judul}</div><div class="wo-desc">${tugas.deskripsi}</div>`;
+                card.onclick = () => pilihDanEksekusiWO(tugas.id);
+                woListContainer.appendChild(card);
+            });
+        }
+        function pilihDanEksekusiWO(id) {
+            selectedWOId = id; const t = databaseServerWO.find(x => x.id === id);
+            areaWorkOrder.style.display = 'none'; areaDetailWO.style.display = 'block';
+            woInfoDetail.innerHTML = `<b>ID:</b> ${t.id}<br><b>Tugas:</b> ${t.judul}<br><b>Deskripsi:</b> ${t.deskripsi}`;
+            document.getElementById('woStatusAkhir').value = t.status; resetKameraWO();
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false }).then(s => { localStream = s; videoWO.srcObject = s; });
+        }
+        function ambilFotoBuktiWO() {
+            if(!localStream) return;
+            canvasWO.width = videoWO.videoWidth; canvasWO.height = videoWO.videoHeight;
+            canvasWO.getContext('2d').drawImage(videoWO, 0, 0, canvasWO.width, canvasWO.height);
+            hasilFotoWO.src = canvasWO.toDataURL('image/png'); hasilFotoWO.style.display = 'block'; videoWO.style.display = 'none';
+            document.getElementById('btnFotoWO').style.display = 'none'; document.getElementById('btnResetFotoWO').style.display = 'block';
+        }
+        function resetKameraWO() { hasilFotoWO.style.display = 'none'; videoWO.style.display = 'block'; document.getElementById('btnFotoWO').style.display = 'block'; document.getElementById('btnResetFotoWO').style.display = 'none'; }
+        
+        function submitHasilKerjaWO(e) {
+            e.preventDefault();
+            const status = document.getElementById('woStatusAkhir').value;
+            const tindakan = document.getElementById('woTindakanTeknisi').value;
+            const idx = databaseServerWO.findIndex(x => x.id === selectedWOId);
+            if(idx !== -1) databaseServerWO[idx].status = status;
+            
+            catatAktivitasBaru("wo", `Update Work Order (${selectedWOId})`, `Tindakan: "${tindakan}". Status akhir: ${status.toUpperCase()}.`);
+            alert("Hasil Work Order berhasil disimpan!"); kembaliKeListWO();
+        }
+        function kembaliKeListWO() { areaDetailWO.style.display = 'none'; areaWorkOrder.style.display = 'block'; if(localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; } renderWorkOrderKeLayar(); }
+        function sinkronisasiDataWO() { renderWorkOrderKeLayar(); alert("Sinkronisasi Berhasil!"); }
+
+        function bukaFormIzinCuti() {
+            tutupMenuTerbuka(); areaFormIzin.style.display = 'block'; resetKameraIzin();
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false }).then(s => { localStream = s; videoIzin.srcObject = s; });
+        }
+        function ambilFotoSuratIzin() {
+            if(!localStream) return;
+            canvasIzin.width = videoIzin.videoWidth; canvasIzin.height = videoIzin.videoHeight;
+            canvasIzin.getContext('2d').drawImage(videoIzin, 0, 0, canvasIzin.width, canvasIzin.height);
+            hasilFotoIzin.src = canvasIzin.toDataURL('image/png'); hasilFotoIzin.style.display = 'block'; videoIzin.style.display = 'none';
+            document.getElementById('btnFotoIzin').style.display = 'none'; document.getElementById('btnResetFotoIzin').style.display = 'block';
+        }
+        function resetKameraIzin() { hasilFotoIzin.style.display = 'none'; videoIzin.style.display = 'block'; document.getElementById('btnFotoIzin').style.display = 'block'; document.getElementById('btnResetFotoIzin').style.none; }
+        
+        function submitFormIzinCuti(event) {
+            event.preventDefault();
+            const jenis = document.getElementById('izinJenis').value;
+            const tanggal = document.getElementById('izinTanggal').value;
+            const keterangan = document.getElementById('izinKeterangan').value;
+            catatAktivitasBaru("izin", `Pengajuan ${jenis}`, `Mulai tanggal ${tanggal}. Keterangan: "${keterangan}".`);
+            alert(`Sukses mengirim formulir pengajuan ${jenis} ke Admin pusat!`);
+            document.getElementById('formPengajuanIzinKaryawan').reset();
+            tutupMenuTerbuka();
+        }
+
+        function bukaRiwayatAktivitas() {
+            tutupMenuTerbuka(); areaRiwayat.style.display = 'block';
+            document.getElementById('labelBulanAktif').innerText = `Bulan Log Aktif: ${namaBulan[currentAppMonth]} 2026`;
+            renderRiwayatKeLayar();
+        }
+        function renderRiwayatKeLayar() {
+            historyListContainer.innerHTML = "";
+            if (!loggedInUser || loggedInUser.logs.length === 0) { historyListContainer.innerHTML = `<div class="wo-empty">Tidak ada aktivitas.</div>`; return; }
+            loggedInUser.logs.forEach(log => {
+                const item = document.createElement('div'); item.className = "history-item";
+                item.innerHTML = `<span class="history-date">${log.waktu}</span><div style="color:#555; font-size:11px; margin-top:2px;">${log.aktivitas}</div>`;
+                historyListContainer.appendChild(item);
+            });
+        }
+
+        function bukaProfilKaryawan() { tutupMenuTerbuka(); areaProfil.style.display = 'block'; updateTampilanBadgeLayar(); }
+
+        // FUNGSI LOGIKA DASHBOARD UTAMA MONITORING ADMIN + MESIN PENCARI FUNGSIONAL
+        function bukaDashboardAdmin() { 
+            tutupMenuTerbuka(); 
+            areaAdminDashboard.style.display = 'block'; 
+            document.getElementById('inputCariAdmin').value = "";
+            document.getElementById('areaListHasilCari').innerHTML = "";
+            document.getElementById('areaDetailKaryawanTerpilih').style.display = "none";
+            updateTampilanBadgeLayar(); 
+        }
+
+        // MESIN PENCARI ELEKTRIF_ DATA KARYAWAN
+        function jalankanPencarianKaryawan() {
+            const keyword = document.getElementById('inputCariAdmin').value.trim().toLowerCase();
+            const containerHasil = document.getElementById('areaListHasilCari');
+            const viewDetailBox = document.getElementById('areaDetailKaryawanTerpilih');
+            
+            containerHasil.innerHTML = "";
+            viewDetailBox.style.display = "none"; // Sembunyikan detail sebelum diklik kembali
+
+            if(keyword === "") return;
+
+            // Filter database karyawan (bukan admin) berdasarkan Nama, UserID, atau NIK
+            const hasilFilter = databaseAkunKaryawan.filter(user => 
+                user.role === 'karyawan' && 
+                (user.nama.toLowerCase().includes(keyword) || 
+                 user.userId.toLowerCase().includes(keyword) || 
+                 user.nik.toLowerCase().includes(keyword))
+            );
+
+            if(hasilFilter.length === 0) {
+                containerHasil.innerHTML = `<div style="font-size:11px; color:#8c8c8c; font-style:italic; text-align:center; padding:5px;">Karyawan tidak ditemukan.</div>`;
+                return;
+            }
+
+            // Render baris data ringkas yang ditemukan
+            hasilFilter.forEach(karyawan => {
+                const row = document.createElement('div');
+                row.className = "employee-row-card";
+                row.innerHTML = `<div style="font-size:12px; font-weight:bold; color:#38399b;">${karyawan.nama}</div>
+                                 <div style="font-size:10px; color:#666;">ID: <b>${karyawan.userId}</b> | NIK: ${karyawan.nik}</div>`;
+                
+                // Jika baris nama diklik, tampilkan semua detail datanya
+                row.onclick = () => tampilkanDataDetailKaryawanKeAdmin(karyawan.userId);
+                containerHasil.appendChild(row);
+            });
+        }
+
+        // MENAMPILKAN SELURUH ISI DATA KARYAWAN YANG DIPILIH
+        function tampilkanDataDetailKaryawanKeAdmin(userId) {
+            const targetUser = databaseAkunKaryawan.find(x => x.userId === userId);
+            if(!targetUser) return;
+
+            document.getElementById('areaDetailKaryawanTerpilih').style.display = "block";
+            document.getElementById('viewDetNama').innerText = targetUser.nama;
+            document.getElementById('viewDetId').innerText = targetUser.userId;
+            document.getElementById('viewDetPass').innerText = targetUser.pass;
+            document.getElementById('viewDetNik').innerText = targetUser.nik;
+            document.getElementById('viewDetDept').innerText = targetUser.dept;
+            document.getElementById('viewDetTepat').innerText = targetUser.tepat;
+            document.getElementById('viewDetLambat').innerText = targetUser.lambat;
+
+            // Render log khusus karyawan tersebut di panel admin
+            const boxLog = document.getElementById('viewDetLogBox');
+            boxLog.innerHTML = "";
+            if(targetUser.logs.length === 0) {
+                boxLog.innerHTML = "Belum ada riwayat aktivitas.";
+            } else {
+                targetUser.logs.forEach(l => {
+                    boxLog.innerHTML += `<div style="border-bottom:1px dashed #ddd; padding:2px 0;"><b>[${l.waktu}]</b> ${l.aktivitas}</div>`;
+                });
+            }
+        }
+
+        function bukaFormAkunBaruAdmin() { tutupMenuTerbuka(); areaAdminTambahKaryawan.style.display = 'block'; }
+
+        // PROSES PENYIMPANAN AKUN BARU OLEH ADMIN
+        function submitKaryawanBaru(e) {
+            e.preventDefault();
+            const nama = document.getElementById('newNama').value.trim();
+            const nik = document.getElementById('newNik').value.trim();
+            const dept = document.getElementById('newDept').value;
+            const uId = document.getElementById('newUserId').value.trim();
+            const uPass = document.getElementById('newPassword').value;
+
+            const cekUser = databaseAkunKaryawan.find(x => x.userId.toLowerCase() === uId.toLowerCase());
+            if (cekUser) {
+                alert("Gagal! User ID sudah digunakan oleh staf lain. Silakan buat User ID unik.");
+                return;
+            }
+
+            const dataBaru = {
+                userId: uId,
+                pass: uPass,
+                role: "karyawan",
+                nama: nama,
+                nik: nik,
+                dept: dept,
+                tepat: 0,
+                lambat: 0,
+                logs: [{waktu: "Baru Dibuat", aktivitas: "Akun resmi didaftarkan oleh Administrator."}]
+            };
+
+            databaseAkunKaryawan.push(dataBaru);
+            updateTampilanBadgeLayar();
+
+            adminServerLog.innerHTML = `[SERVER] <b>SUKSES REGISTRASI AKUN:</b><br>• ID Login: ${uId}<br>• Password: ${uPass}<br>• Nama Karyawan: ${nama}`;
+            
+            alert(`Akun Karyawan ${nama} berhasil didaftarkan! User ID "${uId}" sekarang bisa digunakan untuk login.`);
+            document.getElementById('formTambahKaryawanBaru').reset();
+            tutupMenuTerbuka();
+        }
+
+        // UTILITY SIMULATOR
+        function adminSimulasiTambahKehadiran(isTepatWaktu) {
+            if(loggedInUser && loggedInUser.role === 'karyawan') {
+                if(isTepatWaktu) {
+                    loggedInUser.tepat++; globalStatTepatWaktu++;
+                    catatAktivitasBaru("absen", "Absen Tepat Waktu (Simulasi)", "Karyawan masuk kerja sesuai jadwal.");
+                } else {
+                    loggedInUser.lambat++; globalStatTerlambat++;
+                    catatAktivitasBaru("absen", "Absen Terlambat (Simulasi)", "Karyawan terlambat masuk kerja.");
+                }
+            } else {
+                // Jika sedang login sebagai admin, tambahkan ke counter global
+                if(isTepatWaktu) globalStatTepatWaktu++; else globalStatTerlambat++;
+                adminServerLog.innerHTML += `<br>[SIMULASI] Menambahkan log kehadiran global.`;
+            }
+            updateTampilanBadgeLayar();
+        }
+
+        function adminSimulasiGantiBulan() {
+            databaseAkunKaryawan.forEach(u => {
+                u.tepat = 0;
+                u.lambat = 0;
+            });
+            globalStatTepatWaktu = 0; globalStatTerlambat = 0;
+            alert(`[Simulasi Server] 30 Hari Berlalu! Seluruh rekap kehadiran individu & global di-reset ke 0.`);
+            updateTampilanBadgeLayar();
+        }
+
+        function tutupMenuTerbuka() {
+            areaAbsensi.style.display = 'none'; areaWorkOrder.style.display = 'none'; areaDetailWO.style.display = 'none'; areaFormIzin.style.display = 'none'; areaRiwayat.style.display = 'none'; areaProfil.style.display = 'none'; areaAdminDashboard.style.display = 'none'; areaAdminTambahKaryawan.style.display = 'none';
+            if (clockInterval) clearInterval(clockInterval);
+            if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+        }
+
+        // Inisialisasi awal aplikasi
+        renderMenuBerdasarkanRole();
+        startClock();
+    </script>
+</body>
+</html>
